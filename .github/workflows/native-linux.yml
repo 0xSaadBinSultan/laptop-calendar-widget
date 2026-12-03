@@ -1,0 +1,16 @@
+name: Rust Linux interfaces
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-0t64 xvfb python3
+      - name: Test and build Rust
+        working-directory: native
+        run: cargo test --locked && cargo build --release --locked && python3 -m unittest discover -s tests
+      - name: Exercise native GUI and sync worker
+        working-directory: native
+        run: python3 tests/integration.py target/release/laptop-native-widgets

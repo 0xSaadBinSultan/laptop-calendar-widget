@@ -149,3 +149,7 @@ build run ID. The release helper verifies the source branch and workflow, reuses
 those exact artifacts, and publishes SHA-256 checksums without replacing old releases.
 
 For redistributed standalone builds, run `python bundle_notices.py dist` before archiving. See [third-party notices](THIRD_PARTY.md).
+
+## Optional Rust desktop interface
+
+A native Linux GTK3 interface is available in [native/](native/README.md). It preserves the existing sync adapters and private local data while moving the resident GUI to Rust. The installer provides rollback and preserves running/stopped status. The existing cross-platform Qt app remains supported.
